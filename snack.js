@@ -54,3 +54,20 @@ const longBooks = books.filter(book => book.pages > 300);
 const longBooksTitles = longBooks.map(book => book.title);
 
 console.log(longBooksTitles);
+
+const availableBooks = books.filter(book => book.available);
+
+const discountedBooks = availableBooks.map(book => {
+    const numericPrice = parseFloat(book.price);
+    const discountedPrice = (numericPrice*0.8).toFixed(2);
+
+    return{...book, price: `${discountedPrice}€`
+    }
+});
+
+const fullPricedBook = discountedBooks.find(book => {
+    const numericPrice = parseFloat(book.price);
+    return Number.isInteger(numericPrice);
+})
+
+console.log(fullPricedBook);
