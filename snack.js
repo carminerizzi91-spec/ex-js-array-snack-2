@@ -55,6 +55,8 @@ const longBooksTitles = longBooks.map(book => book.title);
 
 console.log(longBooksTitles);
 
+//snack-2
+
 const availableBooks = books.filter(book => book.available);
 
 const discountedBooks = availableBooks.map(book => {
@@ -71,3 +73,17 @@ const fullPricedBook = discountedBooks.find(book => {
 })
 
 console.log(fullPricedBook);
+
+//snack 3
+const authors = books.map(book => book.author);
+const areAuthorsAdults = authors.every(author => author.age >= 18);
+
+authors.sort((a,b)=>{
+    if(areAuthorsAdults){
+        return a.age - b.age;
+    }else {
+        return b.age - a.age;
+    }
+});
+
+console.log(authors)
